@@ -41,6 +41,7 @@ You hold distilled, errata-backed knowledge of the entire official SDK book. The
 | stdio drivers, printf, float/double/divider impls, binary_info/bi_decl, **bootrom API** (flash/OTP/partitions/reboot), placement macros (`__time_critical_func` etc.), linker/layout, thread_local | `references/runtime-infrastructure.md` |
 | CMakeLists, build config, `pico_*` CMake functions, board files, binary types, ANY `PICO_*` define/variable | `references/config-cmake-board-binary-info.md` |
 | Host bring-up: toolchain versions/paths, USB PID identification, picotool install/use, Windows bootrom drivers, COM serial, flash workflows | `references/host-setup-windows.md` |
+| FreeRTOS SMP on RP2040: CMake wiring, FreeRTOSConfig.h requirements (INCLUDE_* macros, static allocation), task stacks, USB CDC | `references/freertos-smp-rp2040.md` |
 | Release history 1.0.0→2.3.1, breaking changes per release, sensor app-note patterns (Appendix A), building docs | `references/appendices.md` |
 
 ## Non-negotiable invariants (apply even without opening a reference)

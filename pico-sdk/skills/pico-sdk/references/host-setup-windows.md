@@ -104,3 +104,7 @@ hands-on verification on Windows 10/11 x64 (2026-12). Anything not verified this
 5. Bootrom serial ≠ firmware serial for the same board; don't chase phantom second devices.
 6. `PICO_TOOLCHAIN_PATH` must be the toolchain ROOT for xpack distributions; pointing at `bin/` fails
    compiler discovery silently at configure.
+7. **Assert DTR to read the SDK CDC.** `PICO_STDIO_USB_CONNECTION_WITHOUT_DTR=0` (default) treats an
+   unasserted-DTR host as disconnected and discards output after `PICO_STDIO_USB_STDOUT_TIMEOUT_US`
+   (500 ms). A bare `.NET SerialPort` defaults `DtrEnable=false` → phantom hang: firmware runs, CDC
+   enumerates, nothing received. Set `DtrEnable=true` or use a real terminal. *Verified 2026-12*.
