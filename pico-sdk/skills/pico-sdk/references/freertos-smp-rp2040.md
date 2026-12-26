@@ -7,9 +7,9 @@ surface (`references/config-cmake-board-binary-info.md` §7). Everything here th
 marked **verified** (built/flashed/ran) or **unverified** — do not state it as book fact.
 
 A build-tested skeleton lives in `../templates/` (sibling of this `references/` directory):
-`templates/CMakeLists.txt`, `templates/include/FreeRTOSConfig.h`, `templates/src/main.cpp`. Copy the SDK's
-`external/pico_sdk_import.cmake` into the project root (or let the Pico VS Code extension generate it) —
-it is an SDK file, not bundled here.
+`templates/CMakeLists.txt`, `templates/include/FreeRTOSConfig.h`, `templates/src/main.cpp`, and
+`templates/pico_sdk_import.cmake` (a BSD-3-Clause copy of the SDK's `external/pico_sdk_import.cmake`,
+SDK 2.3.1 — its own license header is intact).
 
 ## CMake wiring
 
