@@ -4,12 +4,12 @@
     {
       "name": "pico-sdk",
       "source": "./pico-sdk",
-      "version": "0.3.0",
-      "description": "Authoritative Raspberry Pi Pico-series C/C++ SDK knowledge (RP2040 + RP2350, SDK 2.x through 2.3.1) distilled from the official 828-page SDK book: a routing skill over 10 reference digests (per-library APIs plus Windows host bring-up — toolchain, USB PID map, picotool, bootrom drivers), plus a dedicated SDK engineer subagent.",
+      "version": "0.3.1",
+      "description": "Authoritative Raspberry Pi Pico-series C/C++ SDK knowledge (RP2040 + RP2350, SDK 2.x through 2.3.1) distilled from the official 828-page SDK book: a routing skill over 11 reference digests (9 book digests, plus Windows host bring-up and a FreeRTOS SMP RP2040 integration digest), a dedicated SDK engineer subagent, and an RP2040 FreeRTOS project template.",
       "displayName": "Pico SDK Knowledge",
       "icon": "https://raw.githubusercontent.com/0xabadbabe-ops/zcode-plugins/main/pico-sdk/assets/icon-256.png",
       "description_i18n": {
-        "zh-CN": "树莓派 Pico 系列 C/C++ SDK 权威知识库：官方 SDK 手册全文提炼，含 10 份参考分库（分库 API + Windows 宿主环境搭建：工具链、USB PID 识别、picotool、bootrom 驱动）与专用 SDK 工程师子代理"
+        "zh-CN": "树莓派 Pico 系列 C/C++ SDK 权威知识库：官方 828 页 SDK 手册提炼，含 11 份参考分库（9 份手册分库 + Windows 宿主环境搭建 + FreeRTOS SMP RP2040 集成分库）、专用 SDK 工程师子代理及 RP2040 FreeRTOS 项目模板"
       }
     }
   ]
