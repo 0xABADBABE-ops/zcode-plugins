@@ -96,4 +96,5 @@ Copy `social-preview.png` into `assets/` after rendering, then upload it under *
 
 ## Change log
 
+- **2026-12-26** — `routing.svg` digest filenames corrected from `hash3` to `hazard3`: the real SDK library is `hardware_hazard3` (book §5.1.12), "hash3" appears nowhere in the book or the SDK, and the filenames now match `SKILL.md`, the README routing table and the digest files themselves. The architecture diagram's version label now reads `pico-sdk v0.3.2`.
 - **2026-12-26** — Icon refreshed to the current palette (flat fills, no gradients, sharper silkscreen) and both PNG sizes regenerated. Added `banner.svg`, `social-preview.svg`, `social-preview.png`, `architecture.svg` and `routing.svg`. `icon.svg`, `icon-256.png` and `icon-128.png` were replaced in place, so the marketplace icon URL is unchanged. The architecture diagram's version label now reads `pico-sdk v0.3.1`.

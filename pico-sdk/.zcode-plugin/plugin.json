@@ -1,6 +1,6 @@
 {
   "name": "pico-sdk",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Authoritative Raspberry Pi Pico-series C/C++ SDK knowledge (RP2040 + RP2350, SDK 2.x through 2.3.1) distilled from the official 828-page SDK book: a routing skill over 11 reference digests (9 book digests, plus Windows host bring-up and a FreeRTOS SMP RP2040 integration digest), a dedicated SDK engineer subagent, and an RP2040 FreeRTOS project template.",
   "author": { "name": "0xabadbabe jet'aime" },
   "license": "CC-BY-4.0",
