@@ -46,14 +46,14 @@
   <!-- row 3 -->
   <rect x="56" y="328" width="1168" height="46" fill="#10161B"/>
   <text class="sans" x="78" y="357" font-size="15" fill="#EAF2EC">DMA · flash · GPIO · exceptions · DCP</text>
-  <text class="mono" x="560" y="357" font-size="13" fill="#8FB8A8">hw-2-dcp-dma-exception-flash-gpio-hash3.md</text>
+  <text class="mono" x="560" y="357" font-size="13" fill="#8FB8A8">hw-2-dcp-dma-exception-flash-gpio-hazard3.md</text>
   <rect x="1120" y="341" width="82" height="20" rx="10" fill="#12251E" stroke="#1F4635"/>
   <text class="mono" x="1161" y="355" font-size="10" letter-spacing="1" fill="#8FB8A8" text-anchor="middle">BOOK</text>
   <line x1="56" y1="374" x2="1224" y2="374" stroke="#1A242B"/>
 
   <!-- row 4 -->
   <text class="sans" x="78" y="403" font-size="15" fill="#EAF2EC">PIO · I2C · IRQ · interpolator · hardware PLL</text>
-  <text class="mono" x="560" y="403" font-size="13" fill="#8FB8A8">hw-3-hash3-i2c-interp-irq-pio-pll.md</text>
+  <text class="mono" x="560" y="403" font-size="13" fill="#8FB8A8">hw-3-hazard3-i2c-interp-irq-pio-pll.md</text>
   <rect x="1120" y="387" width="82" height="20" rx="10" fill="#12251E" stroke="#1F4635"/>
   <text class="mono" x="1161" y="401" font-size="10" letter-spacing="1" fill="#8FB8A8" text-anchor="middle">BOOK</text>
   <line x1="56" y1="420" x2="1224" y2="420" stroke="#1A242B"/>

@@ -1,7 +1,7 @@
-# hardware_dcp, hardware_dma, hardware_exception, hardware_flash, hardware_gpio, hardware_hash3 — SDK book pp. 124–190
+# hardware_dcp, hardware_dma, hardware_exception, hardware_flash, hardware_gpio — SDK book pp. 124–190
 
 Source: official Raspberry Pi Pico-series C/C++ SDK book, section 5.1 Hardware APIs, printed pages 124–190.
-Slice ends mid-`hardware_gpio` (at `gpio_set_slew_rate`, p.190); `hardware_i2c`/`hardware_hash3` content begins p.191 (see `hw-3-hash3-i2c-interp-irq-pio-pll.md`).
+Slice ends mid-`hardware_gpio` (at `gpio_set_slew_rate`, p.190); `hardware_hazard3` (5.1.12) and `hardware_i2c` content begins p.191 (see `hw-3-hazard3-i2c-interp-irq-pio-pll.md`).
 
 ## hardware_dcp (5.1.7) — RP2350 only
 ### Purpose / when to reach for it
@@ -324,10 +324,10 @@ void my_irq_handler(void) {
 - The `_masked` docs describe masks as "bits 0-29" (RP2040 wording) but RP2350 APIs provide `_n` (per-32) and `_64` variants — use `gpio_put_masked64`/`_n` on RP2350B's 48 pins.
 - `gpio_set_dormant_irq_enabled` configures wake sources for **dormant mode** (restarts XOSC/ROSC), a different mechanism from normal IRQs.
 
-## hardware_hash3 (SHA-256) — NOT in this slice
-- Section 5.1.12 `hardware_hash3` starts after `hardware_gpio`; these pages end at p.190 inside `gpio_set_slew_rate`, so **no hash3 API is present in pp. 124–190**.
+## hardware_hazard3 (5.1.12) — NOT in this slice
+- Section 5.1.12 `hardware_hazard3` (Hazard3 RISC-V CSRs and custom-instruction intrinsics) starts after `hardware_gpio`; these pages end at p.190 inside `gpio_set_slew_rate`, so **no Hazard3 API is present in pp. 124–190**. It is covered in `hw-3-hazard3-i2c-interp-irq-pio-pll.md` § hardware_hazard3.
+- Naming note: there is no `hardware_hash3` library — that name does not exist in the SDK or the book. SHA-256 is `hardware_sha256` (book §5.1.28, RP2350 hardware accelerator), documented in `hw-4-powman-to-xosc.md` § hardware_sha256, with the `pico_sha256` wrapper (RP2350 only) in `highlevel-aon-to-util.md` § pico_sha256. This knowledge base has **no SHA-256 coverage gap**.
 - Only corroborating fact from this slice: RP2350 defines `DREQ_SHA256 = 54`, so the SHA-256 engine exists on RP2350 and is DMA-paced (use DMA to feed data into it).
-- Cross-reference: `hw-3-hash3-i2c-interp-irq-pio-pll.md` (pp. 191–280) covers hazard3/i2c/interp/irq/pio/pll but currently contains no `hardware_hash3` SHA-256 section either — treat SHA-256 API details as an open coverage gap in the knowledge base.
 
 ## Cross-library configuration knobs seen on these pages
 - `PICO_NO_FLASH` — flash-resident vs RAM-resident build; changes hardware_flash re-entry behaviour.

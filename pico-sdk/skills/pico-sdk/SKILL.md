@@ -33,8 +33,8 @@ You hold distilled, errata-backed knowledge of the entire official SDK book. The
 | Task touches | Read |
 |---|---|
 | ADC, clock tree/PLL, hw divide, resource claiming, atomic register aliases | `references/hw-1-adc-base-bootlock-claim-clocks-divider.md` |
-| DMA (channels, sniffer, timers, abort/errata), flash erase/program, GPIO + IRQs, exceptions, DCP | `references/hw-2-dcp-dma-exception-flash-gpio-hash3.md` |
-| I2C, IRQ system + handler rules, interpolator, **PIO API** (config, FIFO, encoders, RP2350B GPIO base), PLL | `references/hw-3-hash3-i2c-interp-irq-pio-pll.md` |
+| DMA (channels, sniffer, timers, abort/errata), flash erase/program, GPIO + IRQs, exceptions, DCP | `references/hw-2-dcp-dma-exception-flash-gpio-hazard3.md` |
+| I2C, IRQ system + handler rules, interpolator, **PIO API** (config, FIFO, encoders, RP2350B GPIO base), PLL | `references/hw-3-hazard3-i2c-interp-irq-pio-pll.md` |
 | PWM, SPI, UART, timer/alarms, watchdog, spin locks/boot locks, ROSC/XOSC, resets, PSRAM, XIP cache, RTC, vreg, ticks, SHA-256 | `references/hw-4-powman-to-xosc.md` |
 | sleep/alarms/repeating timers, async_context, multicore (FIFO/doorbell/lockout), sync (mutex/sem/crit_sec/queue), low power (sleep/dormant/Pstate), I2C slave, rand, unique id, status LED | `references/highlevel-aon-to-util.md` |
 | USB (TinyUSB device/host), Wi-Fi/BLE (CYW43 arch variants, init order, threading), lwIP, BTstack, mbedtls | `references/thirdparty-networking.md` |

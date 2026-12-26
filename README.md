@@ -4,13 +4,13 @@ A ZCode plugin marketplace for **pico-sdk**: distilled, source-grounded Raspberr
 
 ![Banner: ZCode plugin marketplace — pico-sdk. Raspberry Pi Pico-series C/C++ SDK knowledge for RP2040 and RP2350, SDK 2.x through 2.3.1, 9 book digests and 2 integration digests, CC-BY-4.0. Motto: route first, read one digest, state the chip.](assets/banner.svg)
 
-[![License: CC-BY-4.0](https://img.shields.io/badge/license-CC--BY--4.0-8C631F?style=flat-square&labelColor=12181D)](LICENSE) [![Marketplace version: v0.3.1](https://img.shields.io/badge/marketplace-v0.3.1-1F7A5C?style=flat-square&labelColor=12181D)](marketplace.json) ![Targets: RP2040 + RP2350](https://img.shields.io/badge/targets-RP2040_%2B_RP2350-2B3A42?style=flat-square&labelColor=12181D) ![SDK coverage: 2.x through 2.3.1](https://img.shields.io/badge/SDK-2.x_through_2.3.1-2B3A42?style=flat-square&labelColor=12181D) ![ZCode plugin marketplace](https://img.shields.io/badge/ZCode-plugin_marketplace-2B3A42?style=flat-square&labelColor=12181D)
+[![License: CC-BY-4.0](https://img.shields.io/badge/license-CC--BY--4.0-8C631F?style=flat-square&labelColor=12181D)](LICENSE) [![Marketplace version: v0.3.2](https://img.shields.io/badge/marketplace-v0.3.2-1F7A5C?style=flat-square&labelColor=12181D)](marketplace.json) ![Targets and SDK coverage: RP2040 + RP2350, SDK 2.x through 2.3.1](https://img.shields.io/badge/targets-RP2040_%2B_RP2350_%C2%B7_SDK_2.x_through_2.3.1-2B3A42?style=flat-square&labelColor=12181D) ![ZCode plugin marketplace](https://img.shields.io/badge/ZCode-plugin_marketplace-2B3A42?style=flat-square&labelColor=12181D)
 
 ## What it contains
 
-One plugin lives in this marketplace: **pico-sdk**, catalog version **0.3.1**, display name *Pico SDK Knowledge*.
+One plugin lives in this marketplace: **pico-sdk**, catalog version **0.3.2**, display name *Pico SDK Knowledge*.
 
-- **Marketplace catalog** — [`marketplace.json`](marketplace.json). Lists `pico-sdk` 0.3.1 for ZCode: name, description, version and icon.
+- **Marketplace catalog** — [`marketplace.json`](marketplace.json). Lists `pico-sdk` 0.3.2 for ZCode: name, description, version and icon.
 - **Plugin manifest** — [`pico-sdk/.zcode-plugin/plugin.json`](pico-sdk/.zcode-plugin/plugin.json). Declares the version, author, CC-BY-4.0 license, and the `skills` / `agents` directories.
 - **Routing skill** — [`pico-sdk/skills/pico-sdk/SKILL.md`](pico-sdk/skills/pico-sdk/SKILL.md). Reads the task, routes it to the one digest it needs, and enforces the exactness, chip-naming and citation rules.
 - **Reference library** — [`pico-sdk/skills/pico-sdk/references/`](pico-sdk/skills/pico-sdk/references/). Twelve Markdown files: one master synthesis, nine digests distilled from the official SDK book, and two integration digests.
@@ -46,7 +46,7 @@ Coverage describes what the digests cover; it is not a symbol-by-symbol complete
    https://github.com/0xABADBABE-ops/zcode-plugins
    ```
 
-4. Install **pico-sdk** from the marketplace. The catalog entry is version 0.3.1 (display name *Pico SDK Knowledge*).
+4. Install **pico-sdk** from the marketplace. The catalog entry is version 0.3.2 (display name *Pico SDK Knowledge*).
 5. After installation, select the plugin from the composer picker, or just ask a Pico C/C++ question and it loads on its own.
 
 This repository URL is the only installation path documented here.
@@ -106,8 +106,8 @@ Routing follows the table in [`SKILL.md`](pico-sdk/skills/pico-sdk/SKILL.md): st
 |---|---|---|
 | [`PICO_SDK_KNOWLEDGE.md`](pico-sdk/skills/pico-sdk/references/PICO_SDK_KNOWLEDGE.md) | Master synthesis: chip matrix, naming and error conventions, builder pattern, cross-cutting traps, PIO cheat sheet, per-domain one-liners, release landmines. Read first. | Book (synthesis of the whole book) |
 | [`hw-1-adc-base-bootlock-claim-clocks-divider.md`](pico-sdk/skills/pico-sdk/references/hw-1-adc-base-bootlock-claim-clocks-divider.md) | ADC, clocks and PLL-based clock changes, clock divisor rules, hardware divider, base and atomic register helpers, resource claiming, boot lock stub. | Book, pp. 86–123 |
-| [`hw-2-dcp-dma-exception-flash-gpio-hash3.md`](pico-sdk/skills/pico-sdk/references/hw-2-dcp-dma-exception-flash-gpio-hash3.md) | DCP, DMA (configs, sniffer, timers, abort errata), exceptions, flash, GPIO, Hazard3 note. | Book, pp. 124–190 |
-| [`hw-3-hash3-i2c-interp-irq-pio-pll.md`](pico-sdk/skills/pico-sdk/references/hw-3-hash3-i2c-interp-irq-pio-pll.md) | Hazard3, I2C, interpolator, IRQ system and handler rules, PIO (exhaustive), hardware PLL API. | Book, pp. 191–280 |
+| [`hw-2-dcp-dma-exception-flash-gpio-hazard3.md`](pico-sdk/skills/pico-sdk/references/hw-2-dcp-dma-exception-flash-gpio-hazard3.md) | DCP, DMA (configs, sniffer, timers, abort errata), exceptions, flash, GPIO, Hazard3 note. | Book, pp. 124–190 |
+| [`hw-3-hazard3-i2c-interp-irq-pio-pll.md`](pico-sdk/skills/pico-sdk/references/hw-3-hazard3-i2c-interp-irq-pio-pll.md) | Hazard3, I2C, interpolator, IRQ system and handler rules, PIO (exhaustive), hardware PLL API. | Book, pp. 191–280 |
 | [`hw-4-powman-to-xosc.md`](pico-sdk/skills/pico-sdk/references/hw-4-powman-to-xosc.md) | Power management (powman timer tail), PSRAM, PWM, resets, RISC-V platform support, ROSC, RTC, SPI, SHA-256, spin locks, tick and timer, UART, watchdog, XIP cache, XOSC. | Book, pp. 280–368 |
 | [`highlevel-aon-to-util.md`](pico-sdk/skills/pico-sdk/references/highlevel-aon-to-util.md) | AON timer, `async_context`, flash-safe helpers, I2C slave, low power, multicore, rand, status LED, stdlib, sync primitives, time and alarms, unique ID, utilities. | Book, pp. 369–480 |
 | [`thirdparty-networking.md`](pico-sdk/skills/pico-sdk/references/thirdparty-networking.md) | TinyUSB device and host, mbedTLS, BTstack, lwIP, CYW43 driver, `cyw43_arch` variants, init order and threading. | Book, pp. 481–528 |
@@ -147,7 +147,7 @@ That verification is a recorded session, not CI. The Windows host digest notes t
 
 The master synthesis and the nine library digests are digests of the official *Raspberry Pi Pico-series C/C++ SDK* book (RP-009085-KB-4, build `ea68919-clean`, 2026-09-10, 828 pages), which covers SDK 2.x through 2.3.1. They are not the book and not a full-text copy: signatures are normalized from PDF extraction, explanations are condensed to what an engineer needs, and each library digest header records its page range. The full raw book text is not in this repository.
 
-Digest gaps stay visible. For example, `hw-2-dcp-dma-exception-flash-gpio-hash3.md` records that its extracted pages list no C API or macro names for `hardware_dcp` and points to `hardware/dcp.h`; `appendices.md` notes that its source slice starts at Appendix A and does not include chapters 9–10 in full.
+Digest gaps stay visible. For example, `hw-2-dcp-dma-exception-flash-gpio-hazard3.md` records that its extracted pages list no C API or macro names for `hardware_dcp` and points to `hardware/dcp.h`; `appendices.md` notes that its source slice starts at Appendix A and does not include chapters 9–10 in full.
 
 ### Three provenance classes
 

@@ -241,8 +241,8 @@ pico_add_extra_outputs(app)               # .uf2/.hex/.bin/.dis/.map via picotoo
 | File | Covers |
 |---|---|
 | `digests/hw-1-adc-base-bootlock-claim-clocks-divider.md` | adc, base (io_rw/hw_set_bits), boot_lock (stub; real API under hardware_sync), claim, clocks (full API + divisor rules), divider |
-| `digests/hw-2-dcp-dma-exception-flash-gpio-hash3.md` | dcp, **dma** (configs, sniffer, timers, errata), exception, **flash** (alignment, devinfo, safety), **gpio** (all), hash3/hazard3 note |
-| `digests/hw-3-hash3-i2c-interp-irq-pio-pll.md` | hazard3, **i2c**, interp (mode table), **irq** (full IRQ maps + handler rules), **pio** (exhaustive: loading, config, FIFO, clkdiv, encoders, RP2350B base), pll |
+| `digests/hw-2-dcp-dma-exception-flash-gpio-hazard3.md` | dcp, **dma** (configs, sniffer, timers, errata), exception, **flash** (alignment, devinfo, safety), **gpio** (all), hazard3 note |
+| `digests/hw-3-hazard3-i2c-interp-irq-pio-pll.md` | hazard3, **i2c**, interp (mode table), **irq** (full IRQ maps + handler rules), **pio** (exhaustive: loading, config, FIFO, clkdiv, encoders, RP2350B base), pll |
 | `digests/hw-4-powman-to-xosc.md` | powman, psram, **pwm**, rcp, resets (per-chip enum), riscv(+platform timer), rosc, rtc, **spi**, sha256, **sync** (spinlock map, RP2350-E2), ticks, **timer**, **uart**, vreg, **watchdog**, xip_cache, xosc |
 | `digests/highlevel-aon-to-util.md` | aon_timer, **async_context**, bootsel_double_reset, pico_fix, **flash safe**, i2c_slave, **low_power** (sleep/dormant/pstate), **multicore** (fifo/doorbell/lockout), rand, sha256, status_led, stdlib, **sync** (crit_sec/mutex/sem), **time** (alarms, repeating), unique_id, usb_reset, util (datetime/bitset/pheap/queue) |
 | `digests/thirdparty-networking.md` | tinyusb dev/host, mbedtls, **btstack** (+cyw43), **lwip** (variants + httpd pipeline), cyw43_driver (full API: scan/pm/RSSI/AP/auth/PM constants), **cyw43_arch** (variants + init order + threading) |

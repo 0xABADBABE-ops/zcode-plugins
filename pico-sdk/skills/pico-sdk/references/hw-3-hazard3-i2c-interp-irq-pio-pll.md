@@ -1,4 +1,4 @@
-# hardware_hash3, hardware_i2c, hardware_interp, hardware_irq, hardware_pio, hardware_pll — SDK book pp.191–280
+# hardware_hazard3, hardware_i2c, hardware_interp, hardware_irq, hardware_pio, hardware_pll — SDK book pp.191–280
 
 Source: `knowledge/slices/pp191-280.txt` (chapter 5.1 Hardware APIs, libraries 5.1.12–5.1.17; also tail of hardware_gpio `gpio_xor_mask*`, and start of hardware_powman/psram which are covered by other digests).
 
