@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0%" stop-color="#26313A"/>
+      <stop offset="100%" stop-color="#12161A"/>
+    </radialGradient>
+    <linearGradient id="pcb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22715A"/>
+      <stop offset="100%" stop-color="#174B3A"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D7DDE4"/>
+      <stop offset="50%" stop-color="#9AA3AD"/>
+      <stop offset="100%" stop-color="#6E7780"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background -->
+  <rect x="0" y="0" width="256" height="256" rx="52" fill="url(#bg)"/>
+  <rect x="0" y="0" width="256" height="256" rx="52" fill="none" stroke="#3A4750" stroke-width="2"/>
+
+  <!-- castellated pads, left and right of the board -->
+  <g fill="#E4B04A">
+    <g id="pads-l">
+      <rect x="78" y="86" width="16" height="9" rx="4.5"/>
+      <rect x="78" y="106" width="16" height="9" rx="4.5"/>
+      <rect x="78" y="126" width="16" height="9" rx="4.5"/>
+      <rect x="78" y="146" width="16" height="9" rx="4.5"/>
+      <rect x="78" y="166" width="16" height="9" rx="4.5"/>
+      <rect x="78" y="186" width="16" height="9" rx="4.5"/>
+    </g>
+    <g>
+      <rect x="162" y="86" width="16" height="9" rx="4.5"/>
+      <rect x="162" y="106" width="16" height="9" rx="4.5"/>
+      <rect x="162" y="126" width="16" height="9" rx="4.5"/>
+      <rect x="162" y="146" width="16" height="9" rx="4.5"/>
+      <rect x="162" y="166" width="16" height="9" rx="4.5"/>
+      <rect x="162" y="186" width="16" height="9" rx="4.5"/>
+    </g>
+  </g>
+
+  <!-- PCB -->
+  <rect x="88" y="52" width="80" height="180" rx="10" fill="url(#pcb)" stroke="#0E3D2F" stroke-width="2"/>
+
+  <!-- micro-USB connector -->
+  <rect x="106" y="40" width="44" height="24" rx="4" fill="url(#metal)"/>
+  <rect x="112" y="46" width="32" height="7" rx="2" fill="#55606A"/>
+
+  <!-- RP2040 chip -->
+  <rect x="104" y="96" width="48" height="44" rx="6" fill="#0E1114" stroke="#2E363E" stroke-width="1.5"/>
+  <g fill="#E4B04A">
+    <circle cx="112" cy="104" r="2.6"/>
+    <circle cx="144" cy="104" r="2.6"/>
+    <circle cx="112" cy="132" r="2.6"/>
+    <circle cx="144" cy="132" r="2.6"/>
+  </g>
+  <text x="128" y="122" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#8FB8A8" text-anchor="middle">RP2</text>
+
+  <!-- BOOTSEL button -->
+  <circle cx="128" cy="164" r="7" fill="url(#metal)"/>
+  <circle cx="128" cy="164" r="4" fill="#3D474F"/>
+
+  <!-- silkscreen -->
+  <text x="128" y="204" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" letter-spacing="3" fill="#DCE8E0" text-anchor="middle">PICO</text>
+  <text x="128" y="219" font-family="DejaVu Sans, Arial, sans-serif" font-size="8" letter-spacing="1" fill="#7FA896" text-anchor="middle">C/C++ SDK</text>
+
+  <!-- status LED -->
+  <circle cx="128" cy="70" r="3.4" fill="#63D26A"/>
+  <circle cx="128" cy="70" r="1.6" fill="#CFF7CF"/>
+</svg>
