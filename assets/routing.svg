@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 824" width="1280" height="824" role="img" aria-labelledby="rtTitle rtDesc">
+  <title id="rtTitle">Task routing map for the pico-sdk skill</title>
+  <desc id="rtDesc">Routing table mirroring SKILL.md. Always first: PICO_SDK_KNOWLEDGE.md, the master synthesis. Then one digest per task: CMake, build config, boards and binary types to config-cmake-board-binary-info.md; ADC, clock tree (PLL, divisor rules), claiming and divider to hw-1; DMA, flash, GPIO, exceptions and DCP to hw-2; PIO, I2C, IRQ, interpolator and the hardware PLL API to hw-3; PWM, SPI, UART, timer, watchdog, PSRAM and XIP to hw-4; USB, Wi-Fi, BLE, lwIP, BTstack and mbedTLS to thirdparty-networking.md; stdio, printf, bootrom, linker, placement and binary_info to runtime-infrastructure.md; sleep, alarms, async_context, multicore, low power and sync to highlevel-aon-to-util.md; release history and breaking changes to appendices.md. Non-book integration digests: FreeRTOS SMP on RP2040 to freertos-smp-rp2040.md; Windows host bring-up to host-setup-windows.md.</desc>
+
+  <defs>
+    <style>
+      .mono { font-family: 'Cascadia Mono', 'Cascadia Code', Consolas, 'SFMono-Regular', Menlo, monospace; }
+      .sans { font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="824" fill="#0D1216"/>
+
+  <!-- header -->
+  <rect x="56" y="34" width="8" height="8" fill="#35A57E"/>
+  <text class="mono" x="74" y="44" font-size="12" letter-spacing="2" fill="#8FB8A8">TASK ROUTING</text>
+  <text class="sans" x="56" y="86" font-size="30" font-weight="700" fill="#F2EDE3">One task, one digest</text>
+  <text class="mono" x="1224" y="82" font-size="12" fill="#7C8B94" text-anchor="end">Routing table from pico-sdk/skills/pico-sdk/SKILL.md</text>
+
+  <!-- master bar -->
+  <rect x="56" y="112" width="1168" height="64" rx="12" fill="#12181D" stroke="#22303A"/>
+  <rect x="56" y="112" width="4" height="64" rx="2" fill="#35A57E"/>
+  <text class="mono" x="78" y="138" font-size="11" letter-spacing="1.5" fill="#8FB8A8">ALWAYS FIRST</text>
+  <text class="sans" x="78" y="162" font-size="15" fill="#EAF2EC">PICO_SDK_KNOWLEDGE.md — master synthesis: chip matrix, SDK conventions, trap list, PIO cheat sheet, per-domain one-liners.</text>
+
+  <!-- table header -->
+  <text class="mono" x="78" y="214" font-size="11" letter-spacing="1.5" fill="#7C8B94">TASK TOUCHES</text>
+  <text class="mono" x="560" y="214" font-size="11" letter-spacing="1.5" fill="#7C8B94">READ THIS DIGEST</text>
+  <text class="mono" x="1120" y="214" font-size="11" letter-spacing="1.5" fill="#7C8B94">SOURCE</text>
+  <line x1="56" y1="228" x2="1224" y2="228" stroke="#22303A"/>
+
+  <!-- row 1 -->
+  <rect x="56" y="236" width="1168" height="46" fill="#10161B"/>
+  <text class="sans" x="78" y="265" font-size="15" fill="#EAF2EC">CMake · build config · board files · binary types</text>
+  <text class="mono" x="560" y="265" font-size="13" fill="#8FB8A8">config-cmake-board-binary-info.md</text>
+  <rect x="1120" y="249" width="82" height="20" rx="10" fill="#12251E" stroke="#1F4635"/>
+  <text class="mono" x="1161" y="263" font-size="10" letter-spacing="1" fill="#8FB8A8" text-anchor="middle">BOOK</text>
+
+  <!-- row 2 -->
+  <text class="sans" x="78" y="311" font-size="15" fill="#EAF2EC">ADC · clock tree (PLL, divisor rules) · claiming · divider</text>
+  <text class="mono" x="560" y="311" font-size="13" fill="#8FB8A8">hw-1-adc-base-bootlock-claim-clocks-divider.md</text>
+  <rect x="1120" y="295" width="82" height="20" rx="10" fill="#12251E" stroke="#1F4635"/>
+  <text class="mono" x="1161" y="309" font-size="10" letter-spacing="1" fill="#8FB8A8" text-anchor="middle">BOOK</text>
+  <line x1="56" y1="328" x2="1224" y2="328" stroke="#1A242B"/>
+
+  <!-- row 3 -->
+  <rect x="56" y="328" width="1168" height="46" fill="#10161B"/>
+  <text class="sans" x="78" y="357" font-size="15" fill="#EAF2EC">DMA · flash · GPIO · exceptions · DCP</text>
+  <text class="mono" x="560" y="357" font-size="13" fill="#8FB8A8">hw-2-dcp-dma-exception-flash-gpio-hash3.md</text>
+  <rect x="1120" y="341" width="82" height="20" rx="10" fill="#12251E" stroke="#1F4635"/>
+  <text class="mono" x="1161" y="355" font-size="10" letter-spacing="1" fill="#8FB8A8" text-anchor="middle">BOOK</text>
+  <line x1="56" y1="374" x2="1224" y2="374" stroke="#1A242B"/>
+
+  <!-- row 4 -->
+  <text class="sans" x="78" y="403" font-size="15" fill="#EAF2EC">PIO · I2C · IRQ · interpolator · hardware PLL</text>
+  <text class="mono" x="560" y="403" font-size="13" fill="#8FB8A8">hw-3-hash3-i2c-interp-irq-pio-pll.md</text>
+  <rect x="1120" y="387" width="82" height="20" rx="10" fill="#12251E" stroke="#1F4635"/>
+  <text class="mono" x="1161" y="401" font-size="10" letter-spacing="1" fill="#8FB8A8" text-anchor="middle">BOOK</text>
+  <line x1="56" y1="420" x2="1224" y2="420" stroke="#1A242B"/>
+
+  <!-- row 5 -->
+  <rect x="56" y="420" width="1168" height="46" fill="#10161B"/>
+  <text class="sans" x="78" y="449" font-size="15" fill="#EAF2EC">PWM · SPI · UART · timer · watchdog · PSRAM · XIP</text>
+  <text class="mono" x="560" y="449" font-size="13" fill="#8FB8A8">hw-4-powman-to-xosc.md</text>
+  <rect x="1120" y="433" width="82" height="20" rx="10" fill="#12251E" stroke="#1F4635"/>
+  <text class="mono" x="1161" y="447" font-size="10" letter-spacing="1" fill="#8FB8A8" text-anchor="middle">BOOK</text>
+  <line x1="56" y1="466" x2="1224" y2="466" stroke="#1A242B"/>
+
+  <!-- row 6 -->
+  <text class="sans" x="78" y="495" font-size="15" fill="#EAF2EC">USB · Wi-Fi/BLE (CYW43) · lwIP · BTstack · mbedTLS</text>
+  <text class="mono" x="560" y="495" font-size="13" fill="#8FB8A8">thirdparty-networking.md</text>
+  <rect x="1120" y="479" width="82" height="20" rx="10" fill="#12251E" stroke="#1F4635"/>
+  <text class="mono" x="1161" y="493" font-size="10" letter-spacing="1" fill="#8FB8A8" text-anchor="middle">BOOK</text>
+  <line x1="56" y1="512" x2="1224" y2="512" stroke="#1A242B"/>
+
+  <!-- row 7 -->
+  <rect x="56" y="512" width="1168" height="46" fill="#10161B"/>
+  <text class="sans" x="78" y="541" font-size="15" fill="#EAF2EC">stdio · printf · bootrom · linker · placement · binary_info</text>
+  <text class="mono" x="560" y="541" font-size="13" fill="#8FB8A8">runtime-infrastructure.md</text>
+  <rect x="1120" y="525" width="82" height="20" rx="10" fill="#12251E" stroke="#1F4635"/>
+  <text class="mono" x="1161" y="539" font-size="10" letter-spacing="1" fill="#8FB8A8" text-anchor="middle">BOOK</text>
+  <line x1="56" y1="558" x2="1224" y2="558" stroke="#1A242B"/>
+
+  <!-- row 8 -->
+  <text class="sans" x="78" y="587" font-size="15" fill="#EAF2EC">sleep · alarms · async_context · multicore · low power · sync</text>
+  <text class="mono" x="560" y="587" font-size="13" fill="#8FB8A8">highlevel-aon-to-util.md</text>
+  <rect x="1120" y="571" width="82" height="20" rx="10" fill="#12251E" stroke="#1F4635"/>
+  <text class="mono" x="1161" y="585" font-size="10" letter-spacing="1" fill="#8FB8A8" text-anchor="middle">BOOK</text>
+  <line x1="56" y1="604" x2="1224" y2="604" stroke="#1A242B"/>
+
+  <!-- row 9 -->
+  <rect x="56" y="604" width="1168" height="46" fill="#10161B"/>
+  <text class="sans" x="78" y="633" font-size="15" fill="#EAF2EC">Release history · breaking changes · upgrade landmines</text>
+  <text class="mono" x="560" y="633" font-size="13" fill="#8FB8A8">appendices.md</text>
+  <rect x="1120" y="617" width="82" height="20" rx="10" fill="#12251E" stroke="#1F4635"/>
+  <text class="mono" x="1161" y="631" font-size="10" letter-spacing="1" fill="#8FB8A8" text-anchor="middle">BOOK</text>
+  <line x1="56" y1="650" x2="1224" y2="650" stroke="#1A242B"/>
+
+  <!-- row 10 -->
+  <text class="sans" x="78" y="679" font-size="15" fill="#EAF2EC">FreeRTOS SMP on RP2040 · CMake wiring · FreeRTOSConfig.h</text>
+  <text class="mono" x="560" y="679" font-size="13" fill="#8FB8A8">freertos-smp-rp2040.md</text>
+  <rect x="1120" y="663" width="82" height="20" rx="10" fill="#2A2214" stroke="#4A3B1D"/>
+  <text class="mono" x="1161" y="677" font-size="10" letter-spacing="1" fill="#E4B04A" text-anchor="middle">NON-BOOK</text>
+  <line x1="56" y1="696" x2="1224" y2="696" stroke="#1A242B"/>
+
+  <!-- row 11 -->
+  <rect x="56" y="696" width="1168" height="46" fill="#10161B"/>
+  <text class="sans" x="78" y="725" font-size="15" fill="#EAF2EC">Windows host bring-up · toolchain · USB PID · picotool, drivers</text>
+  <text class="mono" x="560" y="725" font-size="13" fill="#8FB8A8">host-setup-windows.md</text>
+  <rect x="1120" y="709" width="82" height="20" rx="10" fill="#2A2214" stroke="#4A3B1D"/>
+  <text class="mono" x="1161" y="723" font-size="10" letter-spacing="1" fill="#E4B04A" text-anchor="middle">NON-BOOK</text>
+  <line x1="56" y1="742" x2="1224" y2="742" stroke="#1A242B"/>
+
+  <!-- footer -->
+  <line x1="56" y1="768" x2="1224" y2="768" stroke="#22303A"/>
+  <circle cx="64" cy="790" r="4.5" fill="#35A57E"/>
+  <text class="sans" x="78" y="794" font-size="12.5" fill="#A7B3BA">BOOK — distilled from the official SDK book (RP-009085-KB-4), SDK 2.x through 2.3.1</text>
+  <circle cx="640" cy="790" r="4.5" fill="#E4B04A"/>
+  <text class="sans" x="654" y="794" font-size="12.5" fill="#A7B3BA">NON-BOOK — not from the book; verified / unverified marked explicitly</text>
+</svg>

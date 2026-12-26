@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-labelledby="bannerTitle bannerDesc">
+  <title id="bannerTitle">zcode-plugins — pico-sdk</title>
+  <desc id="bannerDesc">ZCode plugin marketplace banner. pico-sdk: Raspberry Pi Pico-series C/C++ SDK knowledge for RP2040 and RP2350, SDK 2.x through 2.3.1, with 9 book digests and 2 integration digests, CC-BY-4.0. Motto: route first, read one digest, state the chip.</desc>
+
+  <defs>
+    <style>
+      .mono { font-family: 'Cascadia Mono', 'Cascadia Code', Consolas, 'SFMono-Regular', Menlo, monospace; }
+      .sans { font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; }
+    </style>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#2C3A43"/>
+    </pattern>
+    <g id="board">
+      <g fill="#E4B04A">
+        <rect x="78" y="86" width="16" height="9" rx="4.5"/>
+        <rect x="78" y="106" width="16" height="9" rx="4.5"/>
+        <rect x="78" y="126" width="16" height="9" rx="4.5"/>
+        <rect x="78" y="146" width="16" height="9" rx="4.5"/>
+        <rect x="78" y="166" width="16" height="9" rx="4.5"/>
+        <rect x="78" y="186" width="16" height="9" rx="4.5"/>
+        <rect x="162" y="86" width="16" height="9" rx="4.5"/>
+        <rect x="162" y="106" width="16" height="9" rx="4.5"/>
+        <rect x="162" y="126" width="16" height="9" rx="4.5"/>
+        <rect x="162" y="146" width="16" height="9" rx="4.5"/>
+        <rect x="162" y="166" width="16" height="9" rx="4.5"/>
+        <rect x="162" y="186" width="16" height="9" rx="4.5"/>
+      </g>
+      <rect x="88" y="52" width="80" height="180" rx="10" fill="#24805F" stroke="#14513D" stroke-width="2"/>
+      <rect x="106" y="40" width="44" height="24" rx="4" fill="#C9D1D8"/>
+      <rect x="106" y="40" width="44" height="11" rx="4" fill="#E3E8EC"/>
+      <rect x="112" y="48" width="32" height="7" rx="2" fill="#3A454D"/>
+      <circle cx="128" cy="74" r="3.6" fill="#5BD08A"/>
+      <rect x="104" y="94" width="48" height="46" rx="6" fill="#0F1418" stroke="#2E3A42" stroke-width="1.5"/>
+      <g fill="#E4B04A">
+        <circle cx="112" cy="102" r="2.6"/>
+        <circle cx="144" cy="102" r="2.6"/>
+        <circle cx="112" cy="132" r="2.6"/>
+        <circle cx="144" cy="132" r="2.6"/>
+      </g>
+      <text class="mono" x="128" y="123" font-size="13" font-weight="700" letter-spacing="0.5" fill="#8FB8A8" text-anchor="middle">RP2</text>
+      <circle cx="128" cy="164" r="8" fill="#C9D1D8"/>
+      <circle cx="128" cy="164" r="4.2" fill="#3A454D"/>
+      <text class="mono" x="128" y="204" font-size="17" font-weight="700" letter-spacing="3" fill="#EAF2EC" text-anchor="middle">PICO</text>
+      <text class="mono" x="128" y="220" font-size="10" font-weight="700" letter-spacing="1.8" fill="#A9D2BE" text-anchor="middle">SDK</text>
+    </g>
+  </defs>
+
+  <rect width="1280" height="320" fill="#0D1216"/>
+  <rect x="760" width="520" height="320" fill="url(#dots)" opacity="0.5"/>
+
+  <g fill="none" stroke="#2C3A43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 820 108 H 910 V 146 H 976"/>
+    <path d="M 852 168 H 976"/>
+    <path d="M 830 228 H 930 V 196 H 976"/>
+  </g>
+  <circle cx="820" cy="108" r="4.5" fill="#35A57E"/>
+  <circle cx="852" cy="168" r="4.5" fill="#E4B04A"/>
+  <circle cx="830" cy="228" r="4.5" fill="#8FB8A8"/>
+
+  <rect x="976" y="50" width="220" height="220" rx="48" fill="#12181D" stroke="#2C3A43" stroke-width="2"/>
+  <use href="#board" xlink:href="#board" transform="translate(976 50) scale(0.859375)"/>
+  <text class="mono" x="1086" y="298" font-size="12" letter-spacing="1.5" fill="#8FB8A8" text-anchor="middle">RP2040 · RP2350</text>
+
+  <rect x="64" y="42" width="8" height="8" fill="#35A57E"/>
+  <text class="mono" x="82" y="52" font-size="13" letter-spacing="2" fill="#8FB8A8">ZCODE PLUGIN MARKETPLACE</text>
+
+  <text class="mono" x="60" y="142" font-size="80" font-weight="700" fill="#F2EDE3">pico-sdk</text>
+  <rect x="466" y="88" width="14" height="54" fill="#35A57E"/>
+
+  <text class="sans" x="64" y="190" font-size="21" fill="#C9D3D9">Raspberry Pi Pico-series C/C++ SDK knowledge for RP2040 and RP2350</text>
+
+  <g>
+    <rect x="64" y="212" width="186" height="34" rx="8" fill="#12181D" stroke="#2C3A43"/>
+    <text class="mono" x="78" y="234" font-size="12" fill="#C9D3D9">SDK 2.x through 2.3.1</text>
+
+    <rect x="258" y="212" width="309" height="34" rx="8" fill="#12181D" stroke="#2C3A43"/>
+    <text class="mono" x="272" y="234" font-size="12" fill="#C9D3D9">9 book digests · 2 integration digests</text>
+
+    <rect x="575" y="212" width="94" height="34" rx="8" fill="#12181D" stroke="#2C3A43"/>
+    <text class="mono" x="589" y="234" font-size="12" fill="#C9D3D9">CC-BY-4.0</text>
+  </g>
+
+  <text class="mono" x="64" y="288" font-size="12.5" letter-spacing="1.5" fill="#8FB8A8">ROUTE FIRST · READ ONE DIGEST · STATE THE CHIP</text>
+</svg>

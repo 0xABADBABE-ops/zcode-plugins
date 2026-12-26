@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 752" width="1280" height="752" role="img" aria-labelledby="archTitle archDesc">
+  <title id="archTitle">pico-sdk plugin architecture</title>
+  <desc id="archDesc">Flow: ZCode Marketplace lists the pico-sdk plugin; the plugin bundles a routing skill and the pico-sdk-engineer subagent; the skill reads the master synthesis then routes to exactly one reference digest (9 distilled from the official SDK book, 2 integration digests for Windows host bring-up and FreeRTOS SMP on RP2040); the engineer subagent loads the skill, states the target chip and refuses to invent API details. Outputs: firmware development for RP2040 and RP2350, and Windows host bring-up.</desc>
+
+  <defs>
+    <style>
+      .mono { font-family: 'Cascadia Mono', 'Cascadia Code', Consolas, 'SFMono-Regular', Menlo, monospace; }
+      .sans { font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#35A57E"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="752" fill="#0D1216"/>
+
+  <!-- header -->
+  <rect x="56" y="38" width="8" height="8" fill="#35A57E"/>
+  <text class="mono" x="74" y="48" font-size="12" letter-spacing="2" fill="#8FB8A8">ARCHITECTURE</text>
+  <text class="sans" x="56" y="90" font-size="30" font-weight="700" fill="#F2EDE3">From a ZCode task to a routed, chip-specific answer</text>
+  <text class="mono" x="1224" y="86" font-size="12" fill="#7C8B94" text-anchor="end">pico-sdk v0.3.1 · marketplace.json → plugin.json → SKILL.md</text>
+
+  <!-- row 1: chain -->
+  <!-- node 1 -->
+  <rect x="56" y="120" width="270" height="164" rx="14" fill="#12181D" stroke="#2C3A43" stroke-width="1.5"/>
+  <rect x="74" y="139" width="4" height="15" rx="2" fill="#35A57E"/>
+  <text class="mono" x="88" y="152" font-size="11" letter-spacing="1.5" fill="#7C8B94">01 · DISTRIBUTION</text>
+  <circle cx="302" cy="146" r="13" fill="#1E282F" stroke="#2C3A43"/>
+  <text class="mono" x="302" y="150" font-size="12" fill="#8FB8A8" text-anchor="middle">1</text>
+  <text class="sans" x="74" y="190" font-size="21" font-weight="600" fill="#F2EDE3">ZCode Marketplace</text>
+  <text class="mono" x="74" y="216" font-size="11" fill="#8FB8A8">marketplace.json</text>
+  <line x1="74" y1="230" x2="308" y2="230" stroke="#22303A"/>
+  <text class="sans" x="74" y="254" font-size="13.5" fill="#A7B3BA">Catalogs the pico-sdk plugin v0.3.1.</text>
+  <text class="sans" x="74" y="274" font-size="13.5" fill="#A7B3BA">Add the repo URL, then install.</text>
+
+  <!-- node 2 -->
+  <rect x="358" y="120" width="270" height="164" rx="14" fill="#12181D" stroke="#2C3A43" stroke-width="1.5"/>
+  <rect x="376" y="139" width="4" height="15" rx="2" fill="#35A57E"/>
+  <text class="mono" x="390" y="152" font-size="11" letter-spacing="1.5" fill="#7C8B94">02 · PLUGIN</text>
+  <circle cx="604" cy="146" r="13" fill="#1E282F" stroke="#2C3A43"/>
+  <text class="mono" x="604" y="150" font-size="12" fill="#8FB8A8" text-anchor="middle">2</text>
+  <text class="sans" x="376" y="190" font-size="21" font-weight="600" fill="#F2EDE3">pico-sdk plugin</text>
+  <text class="mono" x="376" y="216" font-size="11" fill="#8FB8A8">pico-sdk/.zcode-plugin/plugin.json</text>
+  <line x1="376" y1="230" x2="610" y2="230" stroke="#22303A"/>
+  <text class="sans" x="376" y="254" font-size="13.5" fill="#A7B3BA">One routing skill + one subagent.</text>
+  <text class="sans" x="376" y="274" font-size="13.5" fill="#A7B3BA">Declared paths: skills/ and agents/.</text>
+
+  <!-- node 3 -->
+  <rect x="660" y="120" width="270" height="164" rx="14" fill="#12181D" stroke="#2C3A43" stroke-width="1.5"/>
+  <rect x="678" y="139" width="4" height="15" rx="2" fill="#35A57E"/>
+  <text class="mono" x="692" y="152" font-size="11" letter-spacing="1.5" fill="#7C8B94">03 · ROUTING</text>
+  <circle cx="906" cy="146" r="13" fill="#1E282F" stroke="#2C3A43"/>
+  <text class="mono" x="906" y="150" font-size="12" fill="#8FB8A8" text-anchor="middle">3</text>
+  <text class="sans" x="678" y="190" font-size="21" font-weight="600" fill="#F2EDE3">Routing skill</text>
+  <text class="mono" x="678" y="216" font-size="11" fill="#8FB8A8">skills/pico-sdk/SKILL.md</text>
+  <line x1="678" y1="230" x2="912" y2="230" stroke="#22303A"/>
+  <text class="sans" x="678" y="254" font-size="13.5" fill="#A7B3BA">Reads the master, then one digest.</text>
+  <text class="sans" x="678" y="274" font-size="13.5" fill="#A7B3BA">States the target chip every time.</text>
+
+  <!-- node 4 -->
+  <rect x="962" y="120" width="270" height="164" rx="14" fill="#12181D" stroke="#2C3A43" stroke-width="1.5"/>
+  <rect x="980" y="139" width="4" height="15" rx="2" fill="#35A57E"/>
+  <text class="mono" x="994" y="152" font-size="11" letter-spacing="1.5" fill="#7C8B94">04 · KNOWLEDGE</text>
+  <circle cx="1208" cy="146" r="13" fill="#1E282F" stroke="#2C3A43"/>
+  <text class="mono" x="1208" y="150" font-size="12" fill="#8FB8A8" text-anchor="middle">4</text>
+  <text class="sans" x="980" y="190" font-size="21" font-weight="600" fill="#F2EDE3">Reference digests</text>
+  <text class="mono" x="980" y="216" font-size="11" fill="#8FB8A8">skills/pico-sdk/references/</text>
+  <line x1="980" y1="230" x2="1214" y2="230" stroke="#22303A"/>
+  <text class="sans" x="980" y="254" font-size="13.5" fill="#A7B3BA">Master synthesis + 9 book digests</text>
+  <text class="sans" x="980" y="274" font-size="13.5" fill="#A7B3BA">+ host bring-up + FreeRTOS digests.</text>
+
+  <!-- arrows along row 1 -->
+  <line x1="326" y1="202" x2="354" y2="202" stroke="#3D4E58" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="628" y1="202" x2="656" y2="202" stroke="#3D4E58" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="930" y1="202" x2="958" y2="202" stroke="#3D4E58" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- provenance card -->
+  <rect x="56" y="336" width="548" height="172" rx="14" fill="#10161B" stroke="#22303A"/>
+  <text class="sans" x="78" y="366" font-size="16" font-weight="600" fill="#F2EDE3">Provenance is carried into every answer</text>
+
+  <circle cx="86" cy="387" r="4.5" fill="#35A57E"/>
+  <text class="sans" x="100" y="392" font-size="13.5" font-weight="600" fill="#EAF2EC">Book digests</text>
+  <text class="sans" x="78" y="410" font-size="13" fill="#A7B3BA">Official SDK book · 9 library digests · SDK 2.x–2.3.1</text>
+
+  <circle cx="86" cy="429" r="4.5" fill="#E4B04A"/>
+  <text class="sans" x="100" y="434" font-size="13.5" font-weight="600" fill="#EAF2EC">Integration digests</text>
+  <text class="sans" x="78" y="452" font-size="13" fill="#A7B3BA">SDK source + hands-on verification · Windows, RP2040 FreeRTOS</text>
+
+  <circle cx="86" cy="471" r="4.5" fill="#8FB8A8"/>
+  <text class="sans" x="100" y="476" font-size="13.5" font-weight="600" fill="#EAF2EC">Missing detail</text>
+  <text class="sans" x="78" y="494" font-size="13" fill="#A7B3BA">Said to be unverified — never filled in from memory.</text>
+
+  <!-- engineer subagent node -->
+  <rect x="660" y="336" width="572" height="172" rx="14" fill="#12181D" stroke="#2C3A43" stroke-width="1.5"/>
+  <rect x="678" y="356" width="4" height="16" rx="2" fill="#35A57E"/>
+  <text class="mono" x="692" y="369" font-size="11" letter-spacing="1.5" fill="#7C8B94">05 · ENGINEER SUBAGENT</text>
+  <text class="sans" x="678" y="404" font-size="22" font-weight="600" fill="#F2EDE3">pico-sdk-engineer</text>
+  <text class="mono" x="678" y="428" font-size="11" fill="#8FB8A8">agents/pico-sdk-engineer.md</text>
+  <text class="sans" x="678" y="456" font-size="13.5" fill="#C9D3D9">Loads the skill → routes one digest → verifies signatures.</text>
+  <text class="sans" x="678" y="478" font-size="13.5" fill="#A7B3BA">States the target chip for every recommendation.</text>
+  <text class="sans" x="678" y="498" font-size="13.5" fill="#A7B3BA">Refuses to invent API details the digests do not back.</text>
+
+  <!-- digests -> subagent; subagent -> skill -->
+  <line x1="1097" y1="290" x2="1097" y2="330" stroke="#3D4E58" stroke-width="2" marker-end="url(#arrow)"/>
+  <text class="mono" x="1110" y="316" font-size="11" fill="#8FB8A8">reads one digest</text>
+  <line x1="696" y1="336" x2="696" y2="290" stroke="#35A57E" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrow)"/>
+  <text class="mono" x="710" y="316" font-size="11" fill="#8FB8A8">loads skill first</text>
+
+  <!-- row 3: contract + outputs -->
+  <rect x="56" y="560" width="548" height="152" rx="14" fill="#10161B" stroke="#22303A"/>
+  <text class="sans" x="78" y="592" font-size="16" font-weight="600" fill="#F2EDE3">The routing contract</text>
+  <text class="mono" x="78" y="622" font-size="12" fill="#35A57E">1</text>
+  <text class="sans" x="100" y="622" font-size="13.5" fill="#A7B3BA">Route first — read only what the task needs.</text>
+  <text class="mono" x="78" y="646" font-size="12" fill="#35A57E">2</text>
+  <text class="sans" x="100" y="646" font-size="13.5" fill="#A7B3BA">One digest — never load all of them.</text>
+  <text class="mono" x="78" y="670" font-size="12" fill="#35A57E">3</text>
+  <text class="sans" x="100" y="670" font-size="13.5" fill="#A7B3BA">State the chip — RP2040, RP2350A/B, or platform.</text>
+  <text class="mono" x="78" y="694" font-size="12" fill="#35A57E">4</text>
+  <text class="sans" x="100" y="694" font-size="13.5" fill="#A7B3BA">Verify or say unverified — exactness before invention.</text>
+
+  <line x1="797" y1="512" x2="797" y2="554" stroke="#3D4E58" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="1095" y1="512" x2="1095" y2="554" stroke="#3D4E58" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="660" y="560" width="274" height="152" rx="14" fill="#12181D" stroke="#2C3A43" stroke-width="1.5"/>
+  <text class="mono" x="678" y="584" font-size="10.5" letter-spacing="1.5" fill="#7C8B94">OUTPUT · FIRMWARE</text>
+  <text class="sans" x="678" y="612" font-size="18" font-weight="600" fill="#F2EDE3">Firmware development</text>
+  <text class="sans" x="678" y="638" font-size="12.5" fill="#A7B3BA">RP2040 · RP2350A/B · Arm &amp; Hazard3</text>
+  <text class="sans" x="678" y="658" font-size="12.5" fill="#A7B3BA">signatures, CMake, PIO, DMA, USB,</text>
+  <text class="sans" x="678" y="678" font-size="12.5" fill="#A7B3BA">Wi-Fi/BT, errata-backed gotchas.</text>
+
+  <rect x="958" y="560" width="274" height="152" rx="14" fill="#12181D" stroke="#2C3A43" stroke-width="1.5"/>
+  <text class="mono" x="976" y="584" font-size="10.5" letter-spacing="1.5" fill="#7C8B94">OUTPUT · HOST</text>
+  <text class="sans" x="976" y="612" font-size="18" font-weight="600" fill="#F2EDE3">Windows host bring-up</text>
+  <text class="sans" x="976" y="638" font-size="12.5" fill="#A7B3BA">Windows 10/11 x64 only</text>
+  <text class="sans" x="976" y="658" font-size="12.5" fill="#A7B3BA">toolchain paths, USB PID map,</text>
+  <text class="sans" x="976" y="678" font-size="12.5" fill="#A7B3BA">picotool, bootrom WinUSB, COM.</text>
+</svg>
