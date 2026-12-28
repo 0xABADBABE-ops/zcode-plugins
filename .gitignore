@@ -1,2 +1,11 @@
 Thumbs.db
 .DS_Store
+
+# local build artifacts and scratch
+build/
+out/
+.v2c/
+
+# Python interpreter caches
+__pycache__/
+*.pyc

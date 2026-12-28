@@ -1,6 +1,10 @@
 ---
 name: pico-sdk
-description: "Authoritative Raspberry Pi Pico-series C/C++ SDK knowledge, distilled from the official 828-page SDK book (RP-009085-KB-4, build ea68919, 2026-09-10; SDK 2.x through 2.3.1). Covers RP2040 + RP2350 A/B, Arm + Hazard3 RISC-V — exact API signatures, PIO programs and pioasm, DMA, clocks, USB (TinyUSB), Wi-Fi/BT (CYW43/lwIP/BTstack), bootrom/secure boot, CMake build system, configuration defines, per-release breaking changes, and errata-backed gotchas — plus host bring-up: toolchain setup, USB PID identification, picotool install/flashing, bootrom USB drivers, COM serial. Use for ANY task targeting RP-series microcontrollers (Pico, Pico 2, Pico W, Pico 2 W) in C/C++ — writing, reviewing, porting, debugging, configuring builds, or getting a project onto the hardware. Not for MicroPython-on-Pico questions except where PIO programs are shared via pioasm."
+description: "Authoritative Raspberry Pi Pico-series C/C++ SDK knowledge, distilled from the official 828-page SDK book (RP-009085-KB-4, build ea68919, 2026-09-10; SDK 2.x through 2.3.1). Covers RP2040 + RP2350 A/B, Arm + Hazard3 RISC-V — exact API signatures, PIO programs and pioasm, DMA, clocks, USB/TinyUSB, CYW43 Wi-Fi/BT, lwIP/BTstack, bootrom/secure boot, CMake build system, config defines, per-release breaking changes, errata-backed gotchas — plus Windows host bring-up: toolchains, picotool, USB IDs, bootrom drivers, COM ports. Use for ANY task on RP-series microcontrollers (Pico, Pico 2, Pico W, Pico 2 W) in C/C++ — writing, reviewing, porting, debugging, configuring builds, or flashing to hardware. Not for MicroPython-on-Pico questions except where PIO programs are shared via pioasm. Ships host-side verification scripts (pioasm/picotool/build checks) and two project templates (FreeRTOS SMP RP2040, PIO bus sniffer)."
+license: CC-BY-4.0
+metadata:
+  author: "0xabadbabe jet'aime"
+  version: "0.3.3"
 ---
 
 # Raspberry Pi Pico-series C/C++ SDK
@@ -41,8 +45,41 @@ You hold distilled, errata-backed knowledge of the entire official SDK book. The
 | stdio drivers, printf, float/double/divider impls, binary_info/bi_decl, **bootrom API** (flash/OTP/partitions/reboot), placement macros (`__time_critical_func` etc.), linker/layout, thread_local | `references/runtime-infrastructure.md` |
 | CMakeLists, build config, `pico_*` CMake functions, board files, binary types, ANY `PICO_*` define/variable | `references/config-cmake-board-binary-info.md` |
 | Host bring-up: toolchain versions/paths, USB PID identification, picotool install/use, Windows bootrom drivers, COM serial, flash workflows | `references/host-setup-windows.md` |
-| FreeRTOS SMP on RP2040: CMake wiring, FreeRTOSConfig.h requirements (INCLUDE_* macros, static allocation), task stacks, USB CDC | `references/freertos-smp-rp2040.md` |
+| FreeRTOS SMP on RP2040: CMake wiring, FreeRTOSConfig.h requirements (INCLUDE_* macros, static allocation), task stacks, USB CDC | `references/freertos-smp-rp2040.md` (skeleton: `assets/freertos-smp-rp2040/`) |
 | Release history 1.0.0→2.3.1, breaking changes per release, sensor app-note patterns (Appendix A), building docs | `references/appendices.md` |
+| PIO bus capture / DMA ring buffer / USB CDC streaming (the pio-sniffer template: PIO programs, ping-pong ring design, wire format, host decoder) | `assets/pio-sniffer/README.md` (NOT from the book; build-verified record) |
+
+## Verification loop
+
+Never claim a PIO program assembles, a project builds, or an image is sane without running the
+check that proves it. The scripts live in `scripts/` (Python 3.9+, standard library only; every
+subcommand takes `--json`):
+
+- `scripts/pico_check.py doctor` — toolchain inventory: SDK path and version, cmake, ninja,
+  arm-none-eabi-gcc, picotool, pioasm (found or bootstrapped from `$PICO_SDK_PATH/tools/pioasm`).
+- `scripts/pico_check.py pio FILE.pio` — assemble for RP2040 (`-v 0`) and RP2350 (`-v 1`);
+  per-program instruction counts against the 32/64-slot budget, positioned diagnostics.
+- `scripts/pico_check.py image FILE.(elf|uf2|bin)` — parse `picotool info -a`: program name,
+  version, pins, SDK version, board, flash used, ELF text/data/bss.
+- `scripts/pico_check.py build DIR [--board BOARD] [--build] [--dry-run] [--cmake-arg K=V]` —
+  configure (and optionally compile) a project; reports artifacts and sizes.
+- `scripts/run_tests.py` — the shipped test suite (parser fixtures recorded from real pioasm and
+  picotool output, capture-stream decoder tests, toolchain-gated end-to-end cases).
+- `scripts/skill_sync.py` — keeps the `.agents/skills/` and `.claude/skills/` mirrors of this
+  skill byte-exact so Codex CLI and Claude Code discover it natively. Run it (then `--check`)
+  after editing any file of this skill; never edit the mirrors.
+
+Report the check output verbatim in your answer, with the command that produced it.
+
+## Project templates
+
+`assets/` holds complete, buildable project skeletons — copy one, adapt, and build it:
+
+- `assets/pio-sniffer/` — dual-core RP2040/RP2350 bus sniffer: PIO sampler, crossed-CHAIN_TO DMA
+  ping-pong into a ring-wrapped SRAM pool, USB CDC framing, host decoder (I2C/SPI/VCD) in
+  `host/`. Read its README first (provenance, knobs, throughput math, verified/unverified record).
+- `assets/freertos-smp-rp2040/` — the FreeRTOS SMP skeleton recorded in
+  `references/freertos-smp-rp2040.md` (supply raspberrypi/FreeRTOS-Kernel at lib/FreeRTOS-Kernel).
 
 ## Non-negotiable invariants (apply even without opening a reference)
 

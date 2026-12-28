@@ -6,10 +6,12 @@ with pico-sdk 2.3.1 and xPack GCC 9.3.1 (2026-12). The book states only the Free
 surface (`references/config-cmake-board-binary-info.md` §7). Everything here that is not in the book is
 marked **verified** (built/flashed/ran) or **unverified** — do not state it as book fact.
 
-A build-tested skeleton lives in `../templates/` (sibling of this `references/` directory):
-`templates/CMakeLists.txt`, `templates/include/FreeRTOSConfig.h`, `templates/src/main.cpp`, and
-`templates/pico_sdk_import.cmake` (a BSD-3-Clause copy of the SDK's `external/pico_sdk_import.cmake`,
-SDK 2.3.1 — its own license header is intact).
+A build-tested skeleton lives in `../assets/freertos-smp-rp2040/` (sibling of this `references/`
+directory — the skill's `assets/` holds its project templates):
+`assets/freertos-smp-rp2040/CMakeLists.txt`, `assets/freertos-smp-rp2040/include/FreeRTOSConfig.h`,
+`assets/freertos-smp-rp2040/src/main.cpp`, and `assets/freertos-smp-rp2040/pico_sdk_import.cmake`
+(a BSD-3-Clause copy of the SDK's `external/pico_sdk_import.cmake`, SDK 2.3.1 — its own license
+header is intact).
 
 ## CMake wiring
 
