@@ -1,0 +1,38 @@
+; PIO bus sniffer: two RX-only programs. Neither uses OUT, SET or SIDESET pins, so the
+; state machine never drives a GPIO - safe to attach to a live bus.
+;
+; Both programs pack four 8-bit samples per 32-bit RX FIFO word. The C side configures the
+; shift counter to shift LEFT with autopush at 32 bits, so in every word:
+;     bits 31:24 = oldest sample ... bits 7:0 = newest sample.
+;
+; Pin mapping: IN base = CAPTURE_PIN_BASE; sample bit N is GPIO (CAPTURE_PIN_BASE + N).
+;
+; Assembles for PIO version 0 (RP2040) and version 1 (RP2350) - the template avoids the
+; version-1-only directives on purpose. Verify with the skill's checker:
+;     python scripts/pico_check.py pio sniffer.pio --pio-version all
+
+.program sniffer
+; Continuous sampler (logic-analyzer mode).
+; One instruction per sample, so the sample rate is set entirely by the clock divider:
+;     sample rate = clk_sys / clkdiv, clkdiv in [1, 65536]
+; At clkdiv = 1 this produces one byte per system clock (125 MB/s on RP2040) - far beyond what
+; DMA-to-SRAM or USB can sustain; the C side never runs it that fast.
+.wrap_target
+    in pins, 8
+.wrap
+
+.program sniffer_clkd
+; Clock-strobed sampler. Samples the 8 pins on BOTH edges of the clock pin (IN base + 0),
+; so one program covers all four SPI modes on the host side:
+;     samples whose clock bit reads 1  -> taken right after a rising edge  (SPI modes 0 and 3)
+;     samples whose clock bit reads 0  -> taken right after a falling edge (SPI modes 1 and 2)
+; The loop body is 4 instructions, so the clock pin must stay in each state for at least
+; ~2 PIO clocks: run it with clkdiv 1 (125 MHz on RP2040, 150 MHz on RP2350).
+; With the clock idle-low (CPOL = 0) the first sample is a spurious "clock bit = 0" sample
+; taken at start-up; it carries no data and the host decoder ignores it.
+.wrap_target
+    wait 0 pin, 0      ; wait for the clock pin to read low
+    in pins, 8         ; sample (clock bit = 0)
+    wait 1 pin, 0      ; wait for the clock pin to read high
+    in pins, 8         ; sample (clock bit = 1)
+.wrap
