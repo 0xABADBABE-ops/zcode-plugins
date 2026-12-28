@@ -98,7 +98,15 @@ class FrameReader:
                 self._last_seq = None  # a new connection restarts the sequence
             else:
                 expected = None if self._last_seq is None else (self._last_seq + 1) & 0xFFFFFFFF
-                gap = 0 if expected is None else (seq - expected) & 0xFFFFFFFF
+                if expected is not None:
+                    delta = (seq - expected) & 0xFFFFFFFF
+                    if delta > 0x7FFFFFFF:
+                        # Duplicate or out-of-order sequence: impossible from the firmware (a single
+                        # monotonic counter), so it is an anomaly to resync over - never a gap.
+                        # A genuine gap that spans the 32-bit wrap has delta < 2^31.
+                        self.resyncs += 1
+                    else:
+                        gap = delta
                 self.dropped += gap
                 self._last_seq = seq
                 self.samples += words * SAMPLES_PER_WORD

@@ -159,6 +159,32 @@ class FrameReaderTests(unittest.TestCase):
         self.assertEqual(frames[0][3], 0)  # wrap is contiguous, not a gap
         self.assertEqual(r.dropped, 0)
 
+    def test_gap_spanning_the_wrap_counts_correctly(self):
+        r = sn.FrameReader()
+        r.feed(make_info())
+        r.feed(data_frame(0xFFFFFFFD, [0] * 4))
+        frames = r.feed(data_frame(2, [0] * 4))
+        self.assertEqual(frames[0][3], 4)
+        self.assertEqual(r.dropped, 4)
+
+    def test_duplicate_sequence_is_an_anomaly_not_a_gap(self):
+        r = sn.FrameReader()
+        r.feed(make_info())
+        r.feed(data_frame(0, [0] * 4))
+        frames = r.feed(data_frame(0, [0] * 4))  # duplicate
+        self.assertEqual(frames[0][3], 0)
+        self.assertEqual(r.dropped, 0)
+        self.assertGreaterEqual(r.resyncs, 1)
+
+    def test_out_of_order_sequence_is_an_anomaly_not_a_gap(self):
+        r = sn.FrameReader()
+        r.feed(make_info())
+        r.feed(data_frame(7, [0] * 4))
+        frames = r.feed(data_frame(3, [0] * 4))
+        self.assertEqual(frames[0][3], 0)
+        self.assertEqual(r.dropped, 0)
+        self.assertGreaterEqual(r.resyncs, 1)
+
 
 class UnpackingTests(unittest.TestCase):
     def test_word_to_samples_oldest_first(self):
