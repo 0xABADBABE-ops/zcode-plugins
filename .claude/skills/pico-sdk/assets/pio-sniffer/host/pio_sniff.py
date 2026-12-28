@@ -49,7 +49,9 @@ class FrameReader:
         self.samples = 0
         self._last_seq: int | None = None
 
-    def feed(self, data: bytes) -> list[tuple[int, int, bytes]]:
+    def feed(self, data: bytes) -> list[tuple[int, int, bytes, int]]:
+        """Returns (type, seq, payload, gap): gap counts the whole blocks the firmware dropped
+        immediately before this frame (0 for INFO frames and for the first DATA of a connection)."""
         self.buf += data
         out = []
         while True:
@@ -90,16 +92,23 @@ class FrameReader:
             payload = bytes(self.buf[HEADER.size : HEADER.size + payload_len])
             del self.buf[: HEADER.size + payload_len]
             self.frames += 1
+            gap = 0
             if ftype == TYPE_INFO:
                 self.info = dict(zip(INFO_KEYS, INFO.unpack(payload)))
                 self._last_seq = None  # a new connection restarts the sequence
             else:
-                if self._last_seq is not None and seq > self._last_seq + 1:
-                    self.dropped += seq - self._last_seq - 1
-                if self._last_seq is None or seq > self._last_seq:
-                    self._last_seq = seq
+                expected = None if self._last_seq is None else (self._last_seq + 1) & 0xFFFFFFFF
+                gap = 0 if expected is None else (seq - expected) & 0xFFFFFFFF
+                self.dropped += gap
+                self._last_seq = seq
                 self.samples += words * SAMPLES_PER_WORD
-            return ftype, seq, payload
+            return ftype, seq, payload, gap
+
+
+    def expected_seq(self) -> int | None:
+        """Sequence number the next DATA frame must carry to be contiguous. Only meaningful between
+        feed() calls; the per-frame gap is returned by feed() itself."""
+        return None if self._last_seq is None else (self._last_seq + 1) & 0xFFFFFFFF
 
 
 def words_to_samples(payload: bytes):
@@ -154,6 +163,12 @@ class I2cDecoder:
 
     def __init__(self, sda: int, scl: int):
         self.sda, self.scl = sda, scl
+        self.prev_scl = self.prev_sda = None
+        self.acc = self.bits = 0
+        self.expect_ack = False
+
+    def reset(self) -> None:
+        """Drop all state after a gap in the capture: a transaction spanning the gap is garbage."""
         self.prev_scl = self.prev_sda = None
         self.acc = self.bits = 0
         self.expect_ack = False
@@ -228,6 +243,13 @@ class SpiDecoder:
             return []
         self.active = False
         return [self._close(index)]
+
+    def reset(self) -> None:
+        """Drop all state after a gap in the capture: a transaction spanning the gap is garbage,
+        and the next chip-select starts fresh."""
+        self.active = False
+        self.prev_sck = None
+        self.mo = self.mi = self.n = 0
 
     def _close(self, index: int) -> tuple:
         return (self.start, index, _pack(self.mo, self.n), _pack(self.mi, self.n), self.n % 8)
@@ -343,6 +365,7 @@ def main(argv: list[str] | None = None) -> int:
     decoder = None
     first_byte: dict = {}
     index = events = 0
+    gap_blocks = gap_samples = 0
     started = time.monotonic()
     chunks = file_chunks(args.from_file) if args.from_file else serial_chunks(args.port)
 
@@ -354,8 +377,8 @@ def main(argv: list[str] | None = None) -> int:
         if not args.quiet:
             print(line, flush=True)
 
-    def on_frame(ftype: int, payload: bytes) -> None:
-        nonlocal vcd, clock, decoder, index, events
+    def on_frame(ftype: int, seq: int, payload: bytes, gap: int) -> None:
+        nonlocal vcd, clock, decoder, index, events, gap_blocks, gap_samples
         if ftype == TYPE_INFO:
             info = reader.info
             clock = Clock(info, args.strobe_ns)
@@ -371,6 +394,18 @@ def main(argv: list[str] | None = None) -> int:
                 vcd = VcdWriter(vcd_fh, info["pin_count"], info["pin_base"], ns)
             show(_describe(info))
             return
+        # The firmware drops whole blocks when its ring is full. `gap` blocks of samples are
+        # missing before this frame: advance the timeline past them (VCD timestamps stay honest)
+        # and reset the decoder, because a transaction spanning the gap cannot be reconstructed.
+        if gap:
+            missing = gap * (len(payload) // 4) * SAMPLES_PER_WORD  # one full block per dropped frame
+            gap_blocks += gap
+            gap_samples += missing
+            prefix = clock(index) if clock else "[ before INFO ]"
+            print(f"{prefix} -- firmware dropped {gap} block(s): {missing} samples missing --", flush=True)
+            if decoder:
+                decoder[1].reset()
+            index += missing
         for sample in words_to_samples(payload):
             if vcd:
                 vcd.write(index, sample)
@@ -392,8 +427,8 @@ def main(argv: list[str] | None = None) -> int:
         for chunk in chunks:
             if raw:
                 raw.write(chunk)
-            for ftype, _seq, payload in reader.feed(chunk):
-                on_frame(ftype, payload)
+            for ftype, seq, payload, gap in reader.feed(chunk):
+                on_frame(ftype, seq, payload, gap)
             if stop():
                 break
     except KeyboardInterrupt:
@@ -412,8 +447,9 @@ def main(argv: list[str] | None = None) -> int:
 
     info = reader.info
     what = "STARTs" if decoder and decoder[0] == "i2c" else "transactions"
+    gap_note = f"; {gap_blocks} dropped-block gap(s), timeline advanced {gap_samples} samples" if gap_blocks else ""
     print(f"--- {reader.samples} samples in {reader.frames} frames; {reader.dropped} block(s) dropped by the firmware, "
-          f"{reader.resyncs} resync(s)"
+          f"{reader.resyncs} resync(s){gap_note}"
           + (f"; {events} {what}" if decoder else ""))
     if info is None:
         print("no INFO frame seen: is the firmware running and the right port open?")

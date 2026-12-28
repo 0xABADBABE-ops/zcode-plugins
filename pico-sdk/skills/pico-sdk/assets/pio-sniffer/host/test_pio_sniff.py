@@ -1,6 +1,7 @@
 """Unit tests for host/pio_sniff.py - framing, resync, gap accounting, and the I2C/SPI decoders.
 Runs with the standard library only; no hardware or pyserial needed."""
 import io
+import os
 import struct
 import unittest
 from pathlib import Path
@@ -140,6 +141,24 @@ class FrameReaderTests(unittest.TestCase):
         self.assertEqual(frames, [])
         self.assertGreaterEqual(r.resyncs, 1)
 
+    def test_per_frame_gap_field(self):
+        # gap is carried with each frame: 0 for INFO, 0 for the first DATA, then the missing blocks
+        r = sn.FrameReader()
+        frames = r.feed(make_info() + data_frame(0, [0] * 4) + data_frame(7, [0] * 4))
+        self.assertEqual([f[3] for f in frames], [0, 0, 6])
+        self.assertEqual(r.dropped, 6)
+        r.feed(make_info())  # a new connection restarts the sequence
+        frames = r.feed(data_frame(0, [0] * 4))
+        self.assertEqual(frames[0][3], 0)
+
+    def test_gap_field_wraps_at_32_bits(self):
+        r = sn.FrameReader()
+        r.feed(make_info())
+        r.feed(data_frame(0xFFFFFFFF, [0] * 4))
+        frames = r.feed(data_frame(0, [0] * 4))
+        self.assertEqual(frames[0][3], 0)  # wrap is contiguous, not a gap
+        self.assertEqual(r.dropped, 0)
+
 
 class UnpackingTests(unittest.TestCase):
     def test_word_to_samples_oldest_first(self):
@@ -151,7 +170,7 @@ class UnpackingTests(unittest.TestCase):
         r = sn.FrameReader()
         frames = r.feed(make_info() + data_frame(0, samples))
         data = [f for f in frames if f[0] == sn.TYPE_DATA]
-        out = [s for _, _, p in data for s in sn.words_to_samples(p)]
+        out = [s for _, _, p, _ in data for s in sn.words_to_samples(p)]
         self.assertEqual(len(out), 1024)  # one padded block
         self.assertEqual(out[: len(samples)], samples)
         self.assertTrue(all(x == 0 for x in out[len(samples):]))
@@ -272,6 +291,41 @@ class VcdTests(unittest.TestCase):
         self.assertIn("$var wire 1 ch0 GPIO0 $end", text)
         self.assertIn("#200", text)
         self.assertIn("1!1", text)
+
+    def test_gap_advances_timestamps(self):
+        # Same I2C transaction on each side of a 2-block sequence gap: the VCD must jump 2*1024
+        # samples (204800 ns at 10 MS/s) and the decoder must not bridge the gap.
+        out = io.StringIO()
+        v = sn.VcdWriter(out, count=2, first_gpio=0, ns_per_sample=100.0)
+        v.write(0, 0b01)
+        v.write(1024, 0b10)   # last change before the gap
+        v.write(1024 + 2048, 0b01)  # first change after the gap
+        self.assertIn("#307200", out.getvalue())
+
+
+class GapCliTests(unittest.TestCase):
+    def test_dropped_blocks_gap_is_marked_and_timeline_advances(self):
+        import contextlib, tempfile
+        # block 0 ends mid-transaction (the decoder is waiting for an ACK bit); blocks 1-2 were
+        # dropped by the firmware; block 3 holds a complete transaction. A decoder that bridged the
+        # gap would read block 3's first edge as the missing ACK (a spurious NACK); the reset
+        # decoder must decode block 3 cleanly.
+        cut = i2c_bytes(0x68, [0x12])[:244]  # after the data byte, before its ACK
+        stream = make_info() + data_frame(0, cut) + data_frame(3, i2c_bytes(0x30, [0x02]))
+        with tempfile.NamedTemporaryFile(suffix=".bin", delete=False) as f:
+            f.write(stream)
+            path = f.name
+        try:
+            with contextlib.redirect_stdout(io.StringIO()) as cap:
+                code = sn.main(["--from-file", path, "--decode", "i2c", "--i2c", "SDA=0,SCL=1"])
+            text = cap.getvalue()
+            self.assertEqual(code, 0)
+            self.assertIn("dropped 2 block(s): 2048 samples missing", text)
+            self.assertIn("dropped-block gap(s), timeline advanced 2048 samples", text)
+            self.assertIn("ADDR 0x30 W", text)   # block 3 decodes cleanly after the reset
+            self.assertNotIn("NACK", text)       # the missing ACK was not read across the gap
+        finally:
+            os.unlink(path)
 
 
 class ClockTests(unittest.TestCase):

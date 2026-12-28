@@ -103,6 +103,11 @@ Pin roles are GPIO numbers (a number below `pin_base` is treated as a channel in
 VCD in PulseView or GTKWave and run the sigrok I2C/SPI decoders on the channels. COM port numbers
 are not stable across re-enumeration — see `references/host-setup-windows.md`.
 
+Dropped blocks are honoured, not hidden: the host derives them from the jump in sequence numbers
+between frames, advances the sample timeline by that many samples (VCD timestamps stay real),
+resets the decoder (a transaction spanning the gap cannot be reconstructed), and prints a
+`-- firmware dropped N block(s) --` line.
+
 ## Throughput, and why drops happen
 
 - Full-speed USB CDC sustains roughly ≤ 1 MB/s in practice (**unverified** for this firmware).
