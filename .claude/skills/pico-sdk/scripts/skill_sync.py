@@ -95,11 +95,16 @@ def _rmtree_force(directory: Path) -> None:
     shutil.rmtree(directory, onerror=unreadable)
 
 
+def _ignored(dirpath: str, names: list[str]) -> set[str]:
+    """Interpreter caches are not part of a skill: never copy them into a mirror."""
+    return {n for n in names if n == "__pycache__" or n.endswith(".pyc")}
+
+
 def sync_mirror(source: Path, mirror: Path) -> dict:
     before = snapshot(mirror) if mirror.is_dir() else {}
     if mirror.exists():
         _rmtree_force(mirror)
-    shutil.copytree(source, mirror)
+    shutil.copytree(source, mirror, ignore=_ignored)
     after = snapshot(mirror)
     return {"added": sorted(set(after) - set(before)), "removed": sorted(set(before) - set(after)),
             "changed": sorted(f for f in set(after) & set(before) if after[f] != before[f]),

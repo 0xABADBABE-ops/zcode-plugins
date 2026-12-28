@@ -128,6 +128,19 @@ class SyncTests(unittest.TestCase):
             snap = ss.snapshot(source)
             self.assertNotIn("scripts/__pycache__/tool.cpython-39.pyc", snap)
 
+    def test_mirrors_never_contain_pycache(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_repo(tmp)
+            source = root / "pico-sdk" / "skills" / "pico-sdk"
+            (source / "scripts" / "__pycache__").mkdir()
+            (source / "scripts" / "__pycache__" / "x.cpython-39.pyc").write_bytes(b"\x00")
+            targets = {".agents": root / ".agents" / "skills" / "pico-sdk"}
+            entries = ss.sync_all(source, targets, check_only=False)
+            self.assertTrue(entries[0]["ok"])
+            mirror = targets[".agents"]
+            self.assertFalse((mirror / "scripts" / "__pycache__").exists())
+            self.assertTrue(ss.sync_all(source, targets, check_only=True)[0]["ok"])
+
     def test_repo_root_discovery(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = make_repo(tmp)
